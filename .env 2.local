@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────
+#  Apple Music Command Center — ENV Config
+# ─────────────────────────────────────────
+
+# App
+PORT=3000
+NODE_ENV=development
+
+# Database (SQLite path inside container volume)
+DATABASE_URL=/data/app.db
+
+# Last.fm — Get your free API key at: https://www.last.fm/api/account/create
+LASTFM_API_KEY=601722056a85e152f013cbf35ed0e27f
+LASTFM_USERNAME=willguardado
+
+# Auth — Simple password-based login for self-hosted use
+# AUTH_SECRET: run `openssl rand -base64 32` to generate one
+AUTH_SECRET=unc-super-secret-2024-dashboard
+AUTH_PASSWORD=leonpianocasamesa

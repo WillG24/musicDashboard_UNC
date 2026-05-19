@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────
+   Apple Music Command Center — Design System
+   Theme: Cyberpunk / Premium Dark
+   ───────────────────────────────────────── */
+
+:root {
+  /* Background layers */
+  --background: 220 15% 6%;          /* Near-black with cool blue tint */
+  --surface: 220 13% 9%;             /* Card backgrounds */
+  --surface-elevated: 220 12% 12%;   /* Elevated/hover states */
+
+  /* Borders */
+  --border: 220 10% 18%;
+  --border-subtle: 220 10% 13%;
+
+  /* Text hierarchy */
+  --text-primary: 210 30% 92%;
+  --text-secondary: 210 15% 65%;
+  --text-muted: 210 10% 40%;
+
+  /* Accent — Apple Music red/pink with cyberpunk flair */
+  --accent: 350 85% 60%;             /* Vibrant pinkish-red */
+  --accent-dim: 350 60% 40%;
+  --accent-glow: 350 85% 60% / 0.3;
+
+  /* Status */
+  --success: 142 70% 45%;
+  --warning: 38 90% 55%;
+  --danger: 0 85% 55%;
+}
+
+/* ─────────────────────────────────────────
+   Base styles
+   ───────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--text-primary));
+  min-height: 100vh;
+}
+
+/* Scrollbar — minimal, themed */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--surface));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent-dim));
+}
+
+/* ─────────────────────────────────────────
+   Utility classes
+   ───────────────────────────────────────── */
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-xl;
+  }
+
+  .card-elevated {
+    @apply bg-surface-elevated border border-border rounded-xl;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--accent-glow));
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(350 85% 70%),
+      hsl(330 80% 60%)
+    );
+  }
+
+  .grid-bg {
+    background-image: 
+      linear-gradient(hsl(var(--border-subtle)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border-subtle)) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--background) / 0.03) 2px,
+      hsl(var(--background) / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Animations
+   ───────────────────────────────────────── */
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
